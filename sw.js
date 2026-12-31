@@ -1,0 +1,4 @@
+const V='gre-c3c9bd4ae9',F=["./","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png","fonts/c0.woff2","fonts/c1.woff2","fonts/c2.woff2","fonts/c3.woff2","fonts/c4.woff2","fonts/c5.woff2","fonts/c6.woff2","fonts/c7.woff2"];
+addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>skipWaiting())));
+addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('gre-')&&x!=V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!='GET'||u.origin!=location.origin)return;e.respondWith(caches.open(V).then(async c=>await c.match(e.request.mode=='navigate'?'./':e.request,{ignoreSearch:true})||fetch(e.request)))});
